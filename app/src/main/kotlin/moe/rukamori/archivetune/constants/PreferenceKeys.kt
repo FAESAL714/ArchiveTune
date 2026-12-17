@@ -1034,3 +1034,18 @@ val MusicRecognitionFloatingEnabledKey = booleanKey("musicRecognitionFloatingEna
 val ShowCodecOnPlayerKey = booleanKey("show_codec_on_player")
 val DevShowDiscordDebugKey = booleanKey("dev_show_discord_debug")
 val DevShowNerdStatsKey = booleanKey("dev_show_nerd_stats")
+
+// Pro Audio, Spatial & Headphone Studio preferences
+val ProAudioPresetKey = stringKey("pro_audio_preset")
+val AmbientFocusEnabledKey = booleanKey("ambient_focus_enabled")
+val SpatialSurroundStrengthKey = intKey("spatial_surround_strength")
+val VocalClarityStrengthKey = intKey("vocal_clarity_strength")
+val HeadphoneAutoProfileEnabledKey = booleanKey("headphone_auto_profile_enabled")
+
+// Pro Visuals: Glassmorphic Icons & Dynamic Animated Backgrounds
+val GlassIconsEnabledKey = booleanKey("glass_icons_enabled")
+val ProBackgroundPresetKey = stringKey("pro_background_preset")
+val VocalRemoverStrengthKey = floatKey("vocal_remover_strength")
+val HeadphoneAutoEqIdKey = stringKey("headphone_autoeq_id")
+val LuxuryThemePresetKey = stringKey("luxury_theme_preset")
+val ProGesturesEnabledKey = booleanKey("pro_gestures_enabled")

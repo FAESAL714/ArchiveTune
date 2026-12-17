@@ -871,6 +871,20 @@ class MusicService :
     private var bassBoost: BassBoost? = null
     private var virtualizer: Virtualizer? = null
     private var loudnessEnhancer: LoudnessEnhancer? = null
+    private val proAudioEngine = ProAudioEngine()
+    val vocalRemoverAudioProcessor = VocalRemoverAudioProcessor()
+
+    fun applyProAudioConfig(config: ProAudioConfig) {
+        val sessionId = player.audioSessionId
+        if (sessionId != 0) {
+            proAudioEngine.attachToSession(sessionId)
+            proAudioEngine.applyConfig(config)
+        }
+    }
+
+    fun setVocalRemoverStrength(strength: Float) {
+        vocalRemoverAudioProcessor.setStrength(strength)
+    }
     private val audioEffectPlayerListener =
         object : Player.Listener {
             override fun onEvents(
@@ -8495,6 +8509,7 @@ class MusicService :
                         .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
                         .setAudioProcessorChain(
                             DefaultAudioSink.DefaultAudioProcessorChain(
+                                arrayOf(vocalRemoverAudioProcessor),
                                 SilenceSkippingAudioProcessor(
                                     1_500_000L,
                                     0.35f,

@@ -26,7 +26,9 @@ data class AiServiceConfig(
 ) {
     val canCallApi: Boolean
         get() =
-            provider != AiProvider.NONE &&
-                apiKey.isNotBlank() &&
-                (provider != AiProvider.CUSTOM || customEndpoint.isNotBlank())
+            when (provider) {
+                AiProvider.NONE -> false
+                AiProvider.CUSTOM -> customEndpoint.isNotBlank()
+                else -> apiKey.isNotBlank()
+            }
 }

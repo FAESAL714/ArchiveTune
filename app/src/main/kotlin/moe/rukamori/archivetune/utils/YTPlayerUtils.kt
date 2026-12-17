@@ -878,7 +878,7 @@ object YTPlayerUtils {
                 hasLoginCookie -> "Cookie-only"
                 else -> "Not logged in"
             }
-        Timber.tag(logTag).v("Session authentication status: $authStatus (sessionId=${sessionId.orEmpty()})")
+        Timber.tag(logTag).v("Session authentication status: $authStatus (hasSessionId=${!sessionId.isNullOrBlank()})")
 
         var format: PlayerResponse.StreamingData.Format? = null
         var streamUrl: String? = null

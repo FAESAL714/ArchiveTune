@@ -178,6 +178,9 @@ import moe.rukamori.archivetune.constants.PlayerCustomBlurKey
 import moe.rukamori.archivetune.constants.PlayerCustomBrightnessKey
 import moe.rukamori.archivetune.constants.PlayerCustomContrastKey
 import moe.rukamori.archivetune.constants.PlayerCustomImageUriKey
+import moe.rukamori.archivetune.constants.ProBackgroundPresetKey
+import moe.rukamori.archivetune.ui.theme.ProAnimatedBackground
+import moe.rukamori.archivetune.ui.theme.ProBackgroundPreset
 import moe.rukamori.archivetune.constants.PlayerDesignStyle
 import moe.rukamori.archivetune.constants.PlayerDesignStyleKey
 import moe.rukamori.archivetune.constants.QueuePeekHeight
@@ -376,6 +379,8 @@ fun BottomSheetPlayer(
 
     // Custom background preferences (image + effects)
     val (playerCustomImageUri) = rememberPreference(PlayerCustomImageUriKey, "")
+    val (proBackgroundPresetId) = rememberPreference(ProBackgroundPresetKey, ProBackgroundPreset.LIQUID_CRYSTAL.id)
+    val proBackgroundPreset = remember(proBackgroundPresetId) { ProBackgroundPreset.fromId(proBackgroundPresetId) }
     val (playerCustomBlur) = rememberPreference(PlayerCustomBlurKey, 0f)
     val (playerCustomContrast) = rememberPreference(PlayerCustomContrastKey, 1f)
     val (playerCustomBrightness) = rememberPreference(PlayerCustomBrightnessKey, 1f)
@@ -1318,7 +1323,12 @@ fun BottomSheetPlayer(
             )
         }
 
-        if (!state.isCollapsed &&
+        if (!state.isCollapsed && !aodModeEnabled && proBackgroundPreset != ProBackgroundPreset.DEFAULT) {
+            ProAnimatedBackground(
+                preset = proBackgroundPreset,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else if (!state.isCollapsed &&
             !aodModeEnabled &&
             playerDesignStyle != PlayerDesignStyle.V5 &&
             playerDesignStyle != PlayerDesignStyle.V7 &&

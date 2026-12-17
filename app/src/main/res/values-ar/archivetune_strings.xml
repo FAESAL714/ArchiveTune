@@ -586,4 +586,15 @@
     <string name="about_content_desc_discord">ديسكورد</string>
     <string name="about_content_desc_telegram">Telegram</string>
     <string name="about_content_desc_donate">تبرع</string>
+
+    <!-- ArchiveTune Pro Edition Strings -->
+    <string name="pro_ai_recommendations">اقتراحات الذكاء الاصطناعي</string>
+    <string name="pro_ai_recommendations_desc">أغاني مشابهة واقتراحات فخمة حسب ذوقك في يوتيوب ميوزك</string>
+    <string name="pro_audio_studio">استوديو الصوت والسماعات</string>
+    <string name="pro_audio_studio_desc">صوت محيطي 3D، عزل محيطي، كاريوكي، ومعادل AutoEQ للسماعات</string>
+    <string name="pro_luxury_themes">الثيمات الفاخرة والأيقونات الزجاجية</string>
+    <string name="pro_luxury_themes_desc">قوالب جاهزة بضغطة واحدة: زجاجي سائل، ملكي ذهبي، شفق متحرك</string>
+    <string name="pro_vocal_remover">وضع الكاريوكي وعزل صوت المغني</string>
+    <string name="pro_autoeq_headphone">بروفايل AutoEQ التلقائي للسماعة</string>
+
 </resources>

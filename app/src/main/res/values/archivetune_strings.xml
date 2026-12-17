@@ -1165,4 +1165,15 @@
     <string name="media_notification_reset_done">Notification settings reset</string>
     <string name="media_notification_settings_load_failed">Couldn\'t load notification settings</string>
     <string name="media_notification_settings_save_failed">Couldn\'t save notification settings</string>
+
+    <!-- ArchiveTune Pro Edition Strings -->
+    <string name="pro_ai_recommendations">AI Recommendations</string>
+    <string name="pro_ai_recommendations_desc">Similar songs &amp; personalized picks from your YouTube Music taste</string>
+    <string name="pro_audio_studio">Pro Audio &amp; Headphone Studio</string>
+    <string name="pro_audio_studio_desc">Spatial 3D, Ambient Isolation, Vocal Remover &amp; AutoEQ</string>
+    <string name="pro_luxury_themes">Luxury Themes &amp; Glass Icons</string>
+    <string name="pro_luxury_themes_desc">1-Tap Liquid Glass, Royal Gold, Spatial Mesh &amp; Duotone Icons</string>
+    <string name="pro_vocal_remover">Karaoke / Vocal Remover</string>
+    <string name="pro_autoeq_headphone">AutoEQ Headphone Profile</string>
+
 </resources>

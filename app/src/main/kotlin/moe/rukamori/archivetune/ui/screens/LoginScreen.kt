@@ -14,10 +14,16 @@ import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
+import android.webkit.WebChromeClient
+import android.webkit.WebSettings
 import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -84,6 +90,7 @@ fun LoginScreen(
     val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     val loginSuccessMessage = stringResource(R.string.login_success)
     var webView by remember { mutableStateOf<WebView?>(null) }
+    var loadProgress by remember { mutableStateOf(0) }
 
     LaunchedEffect(screenState, loginSuccessMessage) {
         if (screenState is LoginScreenState.Success) {
@@ -109,9 +116,22 @@ fun LoginScreen(
                         cookieManager = cookieManager,
                         onCookiesCaptured = viewModel::onCookiesCaptured,
                     )
+                webChromeClient =
+                    object : WebChromeClient() {
+                        override fun onProgressChanged(
+                            view: WebView?,
+                            newProgress: Int,
+                        ) {
+                            loadProgress = newProgress
+                        }
+                    }
                 settings.apply {
                     javaScriptEnabled = true
                     domStorageEnabled = true
+                    allowFileAccess = false
+                    allowContentAccess = false
+                    setGeolocationEnabled(false)
+                    mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                     setSupportZoom(true)
                     builtInZoomControls = true
                     displayZoomControls = false
@@ -162,9 +182,21 @@ fun LoginScreen(
         },
     )
 
-    TopAppBar(
-        title = { Text(stringResource(R.string.login)) },
-        navigationIcon = {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        TopAppBar(
+            title = { Text(stringResource(R.string.login)) },
+            actions = {
+                IconButton(
+                    onClick = { webView?.reload() },
+                    onLongClick = { webView?.loadUrl("https://music.youtube.com") },
+                ) {
+                    Icon(
+                        painterResource(R.drawable.sync),
+                        contentDescription = null,
+                    )
+                }
+            },
+            navigationIcon = {
             IconButton(
                 onClick = {
                     if (onNavigateBack != null) {
@@ -187,7 +219,14 @@ fun LoginScreen(
                 )
             }
         },
-    )
+        )
+        if (loadProgress in 1..99) {
+            LinearProgressIndicator(
+                progress = { loadProgress / 100f },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
 
     BackHandler(enabled = onNavigateBack != null || webView?.canGoBack() == true) {
         if (webView?.canGoBack() == true) {

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Frosted Glass Outer Ring -->
+    <path
+        android:pathData="M54,26 A28,28 0 1,1 53.99,26 Z"
+        android:fillColor="#18FFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeColor="#66FFFFFF" />
+    <!-- Luminous Golden-Cyan Soundwave Bars forming an Auralis Crest -->
+    <path android:pathData="M37,48 L37,60 C37,62 39,62 39,60 L39,48 C39,46 37,46 37,48 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="37" android:startY="46" android:endX="39" android:endY="62">
+                <item android:offset="0.0" android:color="#FF38BDF8" />
+                <item android:offset="1.0" android:color="#FF818CF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M45,40 L45,68 C45,70.2 48,70.2 48,68 L48,40 C48,37.8 45,37.8 45,40 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="45" android:startY="38" android:endX="48" android:endY="70">
+                <item android:offset="0.0" android:color="#FF00E5A0" />
+                <item android:offset="1.0" android:color="#FF38BDF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M52.5,33 L52.5,75 C52.5,77.5 55.5,77.5 55.5,75 L55.5,33 C55.5,30.5 52.5,30.5 52.5,33 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="52.5" android:startY="31" android:endX="55.5" android:endY="77">
+                <item android:offset="0.0" android:color="#FFFDE68A" />
+                <item android:offset="0.5" android:color="#FFD4AF37" />
+                <item android:offset="1.0" android:color="#FF38BDF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M60,40 L60,68 C60,70.2 63,70.2 63,68 L63,40 C63,37.8 60,37.8 60,40 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="60" android:startY="38" android:endX="63" android:endY="70">
+                <item android:offset="0.0" android:color="#FF38BDF8" />
+                <item android:offset="1.0" android:color="#FF8B5CF6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M69,48 L69,60 C69,62 71,62 71,60 L71,48 C71,46 69,46 69,48 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="69" android:startY="46" android:endX="71" android:endY="62">
+                <item android:offset="0.0" android:color="#FFEC4899" />
+                <item android:offset="1.0" android:color="#FF8B5CF6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Top Sparkle Star -->
+    <path
+        android:pathData="M71,32 L72.5,35.5 L76,37 L72.5,38.5 L71,42 L69.5,38.5 L66,37 L69.5,35.5 Z"
+        android:fillColor="#FFFDE68A" />
+</vector>

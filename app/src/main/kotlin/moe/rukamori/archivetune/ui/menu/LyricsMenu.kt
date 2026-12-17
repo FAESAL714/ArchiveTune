@@ -248,9 +248,7 @@ fun LyricsMenu(
         currentLyrics.isNotBlank() &&
             currentLyrics != LyricsEntity.LYRICS_NOT_FOUND &&
             isAiProviderConfigured &&
-            aiApiKey.isNotBlank() &&
-            (aiProvider != AiProvider.CUSTOM || aiCustomEndpoint.isNotBlank()) &&
-            aiValidationStatus != AiApiValidationStatus.FAILED
+            (aiProvider == AiProvider.CUSTOM && aiCustomEndpoint.isNotBlank() || aiApiKey.isNotBlank())
 
     val isStandardTranslating = lyricsTranslationState is LyricsTranslationScreenState.Loading
     var isDialogAiTranslationRunning by rememberSaveable { mutableStateOf(false) }

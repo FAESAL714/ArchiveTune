@@ -14,6 +14,33 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.media.audiofx.AudioEffect
+import android.net.Uri
+import moe.rukamori.archivetune.ai.AiServiceConfig
+import moe.rukamori.archivetune.ai.AiTasteProfile
+import moe.rukamori.archivetune.constants.AiApiKeyKey
+import moe.rukamori.archivetune.constants.AiCustomEndpointKey
+import moe.rukamori.archivetune.constants.AiCustomModelKey
+import moe.rukamori.archivetune.constants.AiProvider
+import moe.rukamori.archivetune.constants.AiProviderKey
+import moe.rukamori.archivetune.constants.AiRequestParametersKey
+import moe.rukamori.archivetune.constants.AiSelectedModelKey
+import moe.rukamori.archivetune.constants.AmbientFocusEnabledKey
+import moe.rukamori.archivetune.constants.GlassIconsEnabledKey
+import moe.rukamori.archivetune.constants.HeadphoneAutoEqIdKey
+import moe.rukamori.archivetune.constants.LuxuryThemePresetKey
+import moe.rukamori.archivetune.constants.ProAudioPresetKey
+import moe.rukamori.archivetune.constants.ProBackgroundPresetKey
+import moe.rukamori.archivetune.constants.ProGesturesEnabledKey
+import moe.rukamori.archivetune.constants.SpatialSurroundStrengthKey
+import moe.rukamori.archivetune.constants.VocalRemoverStrengthKey
+import moe.rukamori.archivetune.playback.ProAudioConfig
+import moe.rukamori.archivetune.playback.ProAudioPreset
+import moe.rukamori.archivetune.ui.component.AiRecommendationSheet
+import moe.rukamori.archivetune.ui.component.ProAudioStudioSheet
+import moe.rukamori.archivetune.ui.theme.LuxuryThemePickerSheet
+import moe.rukamori.archivetune.ui.theme.LuxuryThemePreset
+import moe.rukamori.archivetune.utils.rememberEnumPreference
+import moe.rukamori.archivetune.utils.rememberPreference
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -116,9 +143,7 @@ import moe.rukamori.archivetune.utils.SpeedDialPinType
 import moe.rukamori.archivetune.utils.isLocalMediaId
 import moe.rukamori.archivetune.utils.openExternalDownloader
 import moe.rukamori.archivetune.utils.parseSpeedDialPins
-import moe.rukamori.archivetune.utils.rememberEnumPreference
 import moe.rukamori.archivetune.utils.rememberLowDataModeActive
-import moe.rukamori.archivetune.utils.rememberPreference
 import moe.rukamori.archivetune.utils.serializeSpeedDialPins
 import moe.rukamori.archivetune.utils.shareLocalAudio
 import moe.rukamori.archivetune.utils.toggleSpeedDialPin
@@ -336,6 +361,100 @@ fun PlayerMenu(
                     activityResultLauncher.launch(intent)
                 }
             },
+        )
+    }
+
+    var showProAudioStudio by rememberSaveable { mutableStateOf(false) }
+    var showAiRecommendations by rememberSaveable { mutableStateOf(false) }
+    var showLuxuryThemes by rememberSaveable { mutableStateOf(false) }
+
+    val (proAudioPresetId, setProAudioPresetId) = rememberPreference(ProAudioPresetKey, ProAudioPreset.OFF.id)
+    val (ambientFocusEnabled, setAmbientFocusEnabled) = rememberPreference(AmbientFocusEnabledKey, false)
+    val (spatialStrength, setSpatialStrength) = rememberPreference(SpatialSurroundStrengthKey, 0)
+    val (vocalRemoverStrength, setVocalRemoverStrength) = rememberPreference(VocalRemoverStrengthKey, 0f)
+    val (selectedAutoEqId, setSelectedAutoEqId) = rememberPreference(HeadphoneAutoEqIdKey, "")
+    val (luxuryThemeId, setLuxuryThemeId) = rememberPreference(LuxuryThemePresetKey, LuxuryThemePreset.DEFAULT.id)
+    val (glassIconsEnabled, setGlassIconsEnabled) = rememberPreference(GlassIconsEnabledKey, false)
+    val (_, setProBackgroundPresetId) = rememberPreference(ProBackgroundPresetKey, LuxuryThemePreset.DEFAULT.backgroundPreset.id)
+    val (proGesturesEnabled, setProGesturesEnabled) = rememberPreference(ProGesturesEnabledKey, true)
+
+    val (aiProvider) = rememberEnumPreference(AiProviderKey, AiProvider.NONE)
+    val (aiApiKey) = rememberPreference(AiApiKeyKey, "")
+    val (aiCustomEndpoint) = rememberPreference(AiCustomEndpointKey, "")
+    val (aiSelectedModel) = rememberPreference(AiSelectedModelKey, "")
+    val (aiCustomModel) = rememberPreference(AiCustomModelKey, "")
+    val (aiRequestParameters) = rememberPreference(AiRequestParametersKey, "")
+
+    if (showProAudioStudio) {
+        val currentPreset = ProAudioPreset.fromId(proAudioPresetId)
+        ProAudioStudioSheet(
+            config =
+                ProAudioConfig(
+                    preset = currentPreset,
+                    spatialStrength = spatialStrength,
+                    bassStrength = currentPreset.bassStrength,
+                    loudnessGainMb = currentPreset.loudnessGainMb,
+                    ambientFocusEnabled = ambientFocusEnabled,
+                ),
+            vocalRemoverStrength = vocalRemoverStrength,
+            selectedAutoEqId = selectedAutoEqId.ifBlank { null },
+            onConfigChange = { updated ->
+                setProAudioPresetId(updated.preset.id)
+                setSpatialStrength(updated.spatialStrength)
+                setAmbientFocusEnabled(updated.ambientFocusEnabled)
+                playerConnection.service.applyProAudioConfig(updated)
+            },
+            onVocalRemoverChange = { value ->
+                setVocalRemoverStrength(value)
+                playerConnection.service.setVocalRemoverStrength(value)
+            },
+            onSelectAutoEq = { profile ->
+                setSelectedAutoEqId(profile?.id.orEmpty())
+            },
+            onDismiss = { showProAudioStudio = false },
+        )
+    }
+
+    if (showAiRecommendations) {
+        val aiConfig =
+            AiServiceConfig(
+                provider = aiProvider,
+                apiKey = aiApiKey,
+                customEndpoint = aiCustomEndpoint,
+                model = if (aiProvider == AiProvider.CUSTOM) aiCustomModel else aiSelectedModel,
+                requestParameters = aiRequestParameters,
+            )
+        AiRecommendationSheet(
+            aiConfig = aiConfig,
+            currentSongTitle = mediaMetadata.title,
+            currentSongArtist = mediaMetadata.artists.joinToString(", ") { it.name },
+            tasteProfile =
+                AiTasteProfile(
+                    topSongs = listOf("${mediaMetadata.artists.joinToString(", ") { it.name }} - ${mediaMetadata.title}"),
+                    favoriteArtists = mediaMetadata.artists.map { it.name },
+                ),
+            onDismiss = { showAiRecommendations = false },
+            onSelectRecommendation = { rec ->
+                showAiRecommendations = false
+                onDismiss()
+                navController.navigate("search/${Uri.encode(rec.searchQuery)}")
+            },
+        )
+    }
+
+    if (showLuxuryThemes) {
+        LuxuryThemePickerSheet(
+            selectedTheme = LuxuryThemePreset.fromId(luxuryThemeId),
+            glassIconsEnabled = glassIconsEnabled,
+            proGesturesEnabled = proGesturesEnabled,
+            onSelectTheme = { theme ->
+                setLuxuryThemeId(theme.id)
+                setProBackgroundPresetId(theme.backgroundPreset.id)
+                setGlassIconsEnabled(theme.enableGlassIcons)
+            },
+            onGlassIconsChange = setGlassIconsEnabled,
+            onProGesturesChange = setProGesturesEnabled,
+            onDismiss = { showLuxuryThemes = false },
         )
     }
 
@@ -660,6 +779,24 @@ fun PlayerMenu(
                     supporting =
                         "x${formatMultiplier(playbackParameters.speed)} • x${formatMultiplier(playbackParameters.pitch)}",
                     onClick = { showPitchTempoDialog = true },
+                )
+                action(
+                    title = stringResource(R.string.pro_audio_studio),
+                    icon = R.drawable.equalizer,
+                    supporting = stringResource(R.string.pro_audio_studio_desc),
+                    onClick = { showProAudioStudio = true },
+                )
+                action(
+                    title = stringResource(R.string.pro_ai_recommendations),
+                    icon = R.drawable.auto_awesome,
+                    supporting = stringResource(R.string.pro_ai_recommendations_desc),
+                    onClick = { showAiRecommendations = true },
+                )
+                action(
+                    title = stringResource(R.string.pro_luxury_themes),
+                    icon = R.drawable.palette,
+                    supporting = stringResource(R.string.pro_luxury_themes_desc),
+                    onClick = { showLuxuryThemes = true },
                 )
             }
         }

@@ -266,7 +266,7 @@ object AiTextService {
         AiRequestParameters.applyTo(body, requestParameters)
         val response =
             client.post(chatCompletionEndpoint(endpoint)) {
-                header("Authorization", "Bearer ${apiKey.trim()}")
+                if (apiKey.isNotBlank()) header("Authorization", "Bearer ${apiKey.trim()}")
                 contentType(ContentType.Application.Json)
                 setBody(body.toString())
             }
@@ -368,9 +368,9 @@ object AiTextService {
 
     private fun defaultModelFor(provider: AiProvider): String =
         when (provider) {
-            AiProvider.CHATGPT -> "gpt-4o"
-            AiProvider.GEMINI -> "gemini-3.5-flash"
-            AiProvider.OPENROUTER -> "~openai/gpt-latest"
+            AiProvider.CHATGPT -> "gpt-4o-mini"
+            AiProvider.GEMINI -> "gemini-2.5-flash"
+            AiProvider.OPENROUTER -> "google/gemini-2.5-flash"
             AiProvider.CUSTOM -> throw AiServiceException("No AI model configured")
             AiProvider.NONE -> throw AiServiceException("AI provider is disabled")
         }
@@ -381,7 +381,7 @@ object AiTextService {
     ): List<AiModelOption> {
         val response =
             client.get(endpoint) {
-                header("Authorization", "Bearer ${apiKey.trim()}")
+                if (apiKey.isNotBlank()) header("Authorization", "Bearer ${apiKey.trim()}")
             }
         val raw = response.bodyAsText()
         if (response.status.value !in 200..299) throw apiException(response.status.value, raw)
