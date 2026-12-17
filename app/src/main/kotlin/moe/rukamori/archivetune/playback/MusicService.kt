@@ -63,6 +63,7 @@ import androidx.media3.common.Player.REPEAT_MODE_ONE
 import androidx.media3.common.Player.STATE_IDLE
 import androidx.media3.common.Timeline
 import androidx.media3.common.Tracks
+import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.SonicAudioProcessor
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
@@ -872,7 +873,7 @@ class MusicService :
     private var virtualizer: Virtualizer? = null
     private var loudnessEnhancer: LoudnessEnhancer? = null
     private val proAudioEngine = ProAudioEngine()
-    val vocalRemoverAudioProcessor = VocalRemoverAudioProcessor()
+    private val vocalRemoverAudioProcessor = VocalRemoverAudioProcessor()
 
     fun applyProAudioConfig(config: ProAudioConfig) {
         val sessionId = player.audioSessionId
@@ -8509,7 +8510,7 @@ class MusicService :
                         .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
                         .setAudioProcessorChain(
                             DefaultAudioSink.DefaultAudioProcessorChain(
-                                arrayOf(vocalRemoverAudioProcessor),
+                                arrayOf<AudioProcessor>(vocalRemoverAudioProcessor),
                                 SilenceSkippingAudioProcessor(
                                     1_500_000L,
                                     0.35f,
