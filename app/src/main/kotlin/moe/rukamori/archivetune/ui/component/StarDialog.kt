@@ -150,7 +150,7 @@ fun StarDialog(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
                         onClick = {
-                            uriHandler.openUri("https://miuka.moe/donate")
+                            uriHandler.openUri("https://t.me/Auralisz")
                             onSupport()
                         },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

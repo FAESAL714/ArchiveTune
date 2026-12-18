@@ -549,17 +549,28 @@ private object WidgetArtworkCache {
         soft.recycle()
         val canvas = Canvas(result)
         val tintColor = Color(tint)
-        canvas.drawColor(tintColor.copy(alpha = 0.58f).toArgb())
+        canvas.drawColor(tintColor.copy(alpha = 0.42f).toArgb())
         val size = BackdropSizePx.toFloat()
         val gradient = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
                 0f, 0f, 0f, size,
-                tintColor.copy(alpha = 0f).toArgb(),
-                Color.Black.copy(alpha = 0.34f).toArgb(),
+                Color.White.copy(alpha = 0.22f).toArgb(),
+                Color.Black.copy(alpha = 0.30f).toArgb(),
                 Shader.TileMode.CLAMP,
             )
         }
         canvas.drawRect(0f, 0f, size, size, gradient)
+        val glassRim = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 3f
+            shader = LinearGradient(
+                0f, 0f, size, size,
+                Color.White.copy(alpha = 0.55f).toArgb(),
+                Color.White.copy(alpha = 0.14f).toArgb(),
+                Shader.TileMode.CLAMP,
+            )
+        }
+        canvas.drawRect(1.5f, 1.5f, size - 1.5f, size - 1.5f, glassRim)
         cache.put(cacheKey, result)
         return result
     }

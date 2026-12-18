@@ -113,22 +113,32 @@ enum class ProBackgroundPreset(
  */
 fun Modifier.glassSurface(
     shape: Shape = RoundedCornerShape(24.dp),
-    tint: Color = Color.White.copy(alpha = 0.09f),
-    borderAlpha: Float = 0.24f,
+    tint: Color = Color.White.copy(alpha = 0.14f),
+    borderAlpha: Float = 0.42f,
 ): Modifier =
     composed {
+        val sheenBrush =
+            Brush.verticalGradient(
+                colors =
+                    listOf(
+                        Color.White.copy(alpha = 0.26f),
+                        Color.White.copy(alpha = 0.06f),
+                        Color.White.copy(alpha = 0.13f),
+                    ),
+            )
         val borderBrush =
             Brush.linearGradient(
                 colors =
                     listOf(
-                        Color.White.copy(alpha = borderAlpha),
-                        Color.White.copy(alpha = borderAlpha * 0.25f),
-                        Color.White.copy(alpha = borderAlpha * 0.65f),
+                        Color.White.copy(alpha = (borderAlpha * 1.35f).coerceAtMost(0.75f)),
+                        Color.White.copy(alpha = borderAlpha * 0.22f),
+                        Color.White.copy(alpha = borderAlpha * 0.85f),
                     ),
             )
         this
             .clip(shape)
             .background(tint)
+            .background(sheenBrush)
             .border(width = 1.dp, brush = borderBrush, shape = shape)
     }
 

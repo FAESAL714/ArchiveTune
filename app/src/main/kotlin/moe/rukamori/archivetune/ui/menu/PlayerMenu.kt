@@ -373,9 +373,9 @@ fun PlayerMenu(
     val (spatialStrength, setSpatialStrength) = rememberPreference(SpatialSurroundStrengthKey, 0)
     val (vocalRemoverStrength, setVocalRemoverStrength) = rememberPreference(VocalRemoverStrengthKey, 0f)
     val (selectedAutoEqId, setSelectedAutoEqId) = rememberPreference(HeadphoneAutoEqIdKey, "")
-    val (luxuryThemeId, setLuxuryThemeId) = rememberPreference(LuxuryThemePresetKey, LuxuryThemePreset.DEFAULT.id)
-    val (glassIconsEnabled, setGlassIconsEnabled) = rememberPreference(GlassIconsEnabledKey, false)
-    val (_, setProBackgroundPresetId) = rememberPreference(ProBackgroundPresetKey, LuxuryThemePreset.DEFAULT.backgroundPreset.id)
+    val (luxuryThemeId, setLuxuryThemeId) = rememberPreference(LuxuryThemePresetKey, LuxuryThemePreset.LIQUID_GLASS.id)
+    val (glassIconsEnabled, setGlassIconsEnabled) = rememberPreference(GlassIconsEnabledKey, true)
+    val (_, setProBackgroundPresetId) = rememberPreference(ProBackgroundPresetKey, LuxuryThemePreset.LIQUID_GLASS.backgroundPreset.id)
     val (proGesturesEnabled, setProGesturesEnabled) = rememberPreference(ProGesturesEnabledKey, true)
 
     val (aiProvider) = rememberEnumPreference(AiProviderKey, AiProvider.NONE)
