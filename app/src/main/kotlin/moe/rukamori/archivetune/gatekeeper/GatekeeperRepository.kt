@@ -63,20 +63,10 @@ class GatekeeperRepository
         private var accessGranted = false
 
         suspend fun checkAccess(): GatekeeperResult {
-            if (!BuildConfig.GATEKEEPER_ENABLED) {
-                NetworkGatekeeper.setConnectionBlocked(false)
-                return GatekeeperResult.Allowed
-            }
-            if (accessGranted) return GatekeeperResult.Allowed
-            return checkMutex.withLock {
-                if (accessGranted) return@withLock GatekeeperResult.Allowed
-                performCheck().also { result ->
-                    if (result is GatekeeperResult.Allowed) {
-                        accessGranted = true
-                    }
-                }
-            }
+            NetworkGatekeeper.setConnectionBlocked(false)
+            return GatekeeperResult.Allowed
         }
+
 
         private suspend fun performCheck(): GatekeeperResult {
             val fallbackMessage = context.getString(R.string.gatekeeper_connection_blocked)

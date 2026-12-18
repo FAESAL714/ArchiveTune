@@ -653,7 +653,7 @@ class AboutViewModel
         private companion object {
             const val MaxDisplayedContributors = 20
             const val DebugBuildBadge = "DEBUG"
-            const val ContributorsReadMoreUrl = "https://github.com/rukamori/ArchiveTune/graphs/contributors"
+            const val ContributorsReadMoreUrl = "https://t.me/Auralisz"
             const val LrcRedUrl = "https://lrc.red"
             const val LrcRedAvatarUri =
                 "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAAnklEQVR42u3RMQ0AQAjAQCYMvH91CAELP5JwTargIiRJkiRJkiRJkiR9VPn60gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJsBJEmSJEmSJEmSpJUNCtLbRu3GUiYAAAAASUVORK5CYII="

@@ -184,7 +184,7 @@ fun StarDialog(
 
                         FilledTonalButton(
                             onClick = {
-                                uriHandler.openUri("https://github.com/rukamori/ArchiveTune")
+                                uriHandler.openUri("https://t.me/Auralisz")
                                 onSupport()
                             },
                             modifier = Modifier.heightIn(min = 48.dp),

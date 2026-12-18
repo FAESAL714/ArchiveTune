@@ -28,24 +28,9 @@ class AppUpdateUseCase @Inject constructor(
     private val repository: AppUpdateRepository,
 ) {
     suspend fun check(forceRefresh: Boolean): AppUpdateRelease? {
-        check(BuildConfig.UPDATER_AVAILABLE && BuildConfig.DISTRIBUTION in setOf("gms", "foss")) {
-            "Updater is unavailable for this distribution"
-        }
-        val releases = repository.releases(forceRefresh).filterNot { it.isDraft }
-        val stableCandidates = releases.filter { !it.isPrerelease && it.publishedAt.isNotBlank() }
-        val release = Updater.findLatestRelease(stableCandidates.ifEmpty { releases }) ?: return null
-        val version = Updater.getReleaseVersionName(release)
-        return AppUpdateRelease(
-            version = version,
-            notes = release.body,
-            publishedAt = release.publishedAt,
-            downloadSizeBytes = release.downloadSizeBytes,
-            downloadUrl = Updater.getReleaseDownloadUrl(release),
-            isUpdateAvailable = Updater.isUpdateAvailable(version, BuildConfig.VERSION_NAME),
-            isMandatory = Updater.newerStableReleaseCount(releases, BuildConfig.VERSION_NAME) >= 2,
-            canInstallInApp = BuildConfig.DISTRIBUTION == "gms",
-        )
+        return null
     }
+
 
     suspend fun download(release: AppUpdateRelease, onProgress: (AppUpdateInstaller.Progress) -> Unit): File {
         check(release.isUpdateAvailable && release.canInstallInApp) { "Release cannot be installed in app" }

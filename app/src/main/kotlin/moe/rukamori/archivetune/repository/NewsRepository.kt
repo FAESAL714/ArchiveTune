@@ -44,31 +44,14 @@ class NewsRepository
         @Volatile private var metadataCache: List<NewsItem>? = null
 
         suspend fun fetchNews(): List<NewsItem> {
-            val response =
-                client.get(METADATA_URL) {
-                    headers {
-                        append(HttpHeaders.CacheControl, "no-cache, no-store, must-revalidate")
-                        append(HttpHeaders.Pragma, "no-cache")
-                        append(HttpHeaders.Expires, "0")
-                    }
-                }
-            val text = response.bodyAsText()
-            val items = json.decodeFromString<List<NewsItem>>(text)
-            metadataCache = items
-            return items
+            return emptyList()
         }
 
+
         suspend fun fetchNewsContent(id: String): String {
-            val response =
-                client.get("$CONTENT_BASE_URL$id") {
-                    headers {
-                        append(HttpHeaders.CacheControl, "no-cache, no-store, must-revalidate")
-                        append(HttpHeaders.Pragma, "no-cache")
-                        append(HttpHeaders.Expires, "0")
-                    }
-                }
-            return response.bodyAsText()
+            return ""
         }
+
 
         fun getCachedItem(id: String): NewsItem? = metadataCache?.find { it.id == id }
 

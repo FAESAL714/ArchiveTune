@@ -354,7 +354,7 @@ fun DiscordSettings(navController: NavController) {
     val (button2CustomUrl) =
         rememberPreference(
             key = DiscordActivityButton2CustomUrlKey,
-            defaultValue = "https://github.com/rukamori/ArchiveTune",
+            defaultValue = "https://t.me/Auralisz",
         )
 
     val (activityType, onActivityTypeChange) =
@@ -1215,7 +1215,7 @@ fun RichPresence(
     button2Label: String = "Go to ArchiveTune",
     button2Enabled: Boolean = true,
     button2UrlSource: String = "custom",
-    button2CustomUrl: String = "https://github.com/rukamori/ArchiveTune",
+    button2CustomUrl: String = "https://t.me/Auralisz",
     isPlaying: Boolean = false,
 ) {
     val context = LocalContext.current
